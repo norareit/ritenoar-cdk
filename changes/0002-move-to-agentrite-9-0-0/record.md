@@ -1,6 +1,6 @@
 ---
 kind: task
-status: in-progress
+status: implemented
 timestamp: 2026-12-07T01:03:26Z
 ---
 
@@ -118,5 +118,7 @@ timestamp: 2026-12-07T01:03:26Z
   `.reviews/0002-move-to-agentrite-9-0-0/review-2026-12-07T140210Z-openai-gpt-6-2-sol.md`. All 62 unit tests, the
   end-to-end suite and the change check passed. Did not independently verify sandbox startup, the image build, harness
   logins or runtime behavior, model-server reachability, or a run of the review-merger
+- 2026-12-07T14:03:02Z [human] set the unit to implemented, on the review at `c16dd107d30eb96d22871950a5fc2a5a1006e0d8`.
+  The status is `implemented`
 
 ## Amendments
