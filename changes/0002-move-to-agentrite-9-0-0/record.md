@@ -91,5 +91,10 @@ timestamp: 2026-12-07T01:03:26Z
   names five. Not checked: a start of the sandbox, the image build, the logins, the reach of the model server on port
   11434, and a run of Codex, Junie, Antigravity CLI or the review-merger. The unit waits for the human's start of the
   sandbox and for a review
+- 2026-12-07T13:51:01Z [Codex, openai/gpt-6] as the reviewer, reviewed the unit at
+  `8b4b3de897933faa334cea06ba1a559cee474b36` for merging as a full review. Returned `C1`. The findings are in
+  `.reviews/0002-move-to-agentrite-9-0-0/review-2026-12-07T135101Z-openai-gpt-6.md`. All 62 unit tests, the end-to-end
+  suite and the change check passed. Sandbox startup, image build, harness logins and runtime behavior, and model-server
+  reachability were unverified
 
 ## Amendments
