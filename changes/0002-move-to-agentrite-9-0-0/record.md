@@ -81,5 +81,15 @@ timestamp: 2026-12-07T01:03:26Z
 - 2026-12-07T13:46:35Z [human] approved the record. The status is `approved`
 - 2026-12-07T13:47:00Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, began the work on the branch
   `task-0002-move-to-agentrite-9-0-0`. The status is `in-progress`
+- 2026-12-07T13:47:54Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, did the work of this record on the
+  host. `a305c61` moves `agentrite` to `^9.0.0`; the `refresh` after the install changed no tracked file and wrote
+  `.git/hooks/pre-commit`. `3971a49` changes `agentrite.json` and `AGENTS.md` as the record says and adds what
+  `npx agentrite init` and `npx agentrite refresh` then wrote: the wrappers, `.codex/config.toml`, `.junie/AGENTS.md`,
+  `.agents/AGENTS.md` and the review-merger line of `.agentrite/instructions.md`. On `3971a49`, `npm test` passed 62
+  tests in 3 suites, and `npm run test:e2e` and `npm run check-changes` passed. Concern, left unchanged as outside this
+  record: `AGENTS.md` still speaks of four roles, as the text `init` of 9.0.0 prints does, while `agentrite.json` now
+  names five. Not checked: a start of the sandbox, the image build, the logins, the reach of the model server on port
+  11434, and a run of Codex, Junie, Antigravity CLI or the review-merger. The unit waits for the human's start of the
+  sandbox and for a review
 
 ## Amendments
