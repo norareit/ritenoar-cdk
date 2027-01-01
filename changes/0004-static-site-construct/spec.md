@@ -71,7 +71,10 @@ output stayed the same.
 - **The security headers and `/404.html` are not optional.** One way for every site is the point of the construct. A
   site without them gains the headers, and adds a `404.html`, in its own move
 - **The certificate is given, not made.** It has to be in `us-east-1`, and so in another stack than a site elsewhere
-- **One other domain, not a list.** No site has two, and the single id `Redirect` keeps the existing resource
+- **One other domain, not a list.** No site has two, and the single id `Redirect` keeps the existing resource. Each
+  domain of a list needs an `HttpsRedirect` of its own, since one takes a single hosted zone, and so an id of its own.
+  Ids by position change when the list is reordered, and ids by domain name lose the existing `Redirect`: both replace
+  a live distribution. A site with a second such domain adds an `HttpsRedirect` beside the construct in its stack
 - **The redirect of the other domain need not keep the query string or carry the security headers.** It is made by the
   `HttpsRedirect` of CDK, which does neither. Another distribution with a function of its own was rejected as more to
   maintain for a domain that only forwards
@@ -94,3 +97,7 @@ output stayed the same.
    hosted zones, with its own rule for logical IDs. Without it, each site keeps about 20 lines for its certificate
 2. **An option for the page of a 404.** It would cost one property. Without it, a site that now answers with its
    homepage adds a `404.html`, which may be a copy of it
+3. **A list of other domains.** It would cost a rule for ids, in which the first domain keeps the id `Redirect` and
+   each other gets one from its name, and a warning in the README against changing which domain is first. Without it, a
+   site with a second such domain adds its own `HttpsRedirect`, and a later release can still add the list without
+   changing an id
