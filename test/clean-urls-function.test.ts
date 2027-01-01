@@ -67,11 +67,12 @@ describe.each([
     ['/abc', '/abc.html'],
     ['/a', '/a.html'],
     ['/x/index', '/x/index.html'],
+    ['//a/b', '//a/b.html'],
   ])('passes %s to the origin as %s', (uri, passed) => {
     expect(handler(requestFor(uri))).toMatchObject({ uri: passed });
   });
 
-  test.each(['/', '/docs/', '/style.css', '/docs/v1.2', '/a.htm'])('passes %s on unchanged', (uri) => {
+  test.each(['/', '/docs/', '/style.css', '/docs/v1.2', '/a.htm', '//a/b.css'])('passes %s on unchanged', (uri) => {
     expect(handler(requestFor(uri))).toMatchObject({ uri });
   });
 
@@ -94,6 +95,30 @@ describe.each([
     expect(locationOf(requestFor('/oled.html'))).not.toContain('?');
   });
 
+  test.each([
+    ['//a/b.html', '/a/b'],
+    ['/\\a/b.html', '/a/b'],
+    ['///a/b.html', '/a/b'],
+    ['/\\/a/b.html', '/a/b'],
+    ['//a/index.html', '/a'],
+    ['/\\index.html', '/index'],
+    ['//.html', '/'],
+    ['/a//b.html', '/a//b'],
+  ])('keeps the redirect of %s on the host, to %s', (uri, location) => {
+    const redirect = redirectOf(requestFor(uri));
+    const requestUrl = `https://${host}${uri}`;
+
+    expect(redirect.statusCode).toBe(301);
+    expect(redirect.headers.location.value).toBe(location);
+    expect(new URL(redirect.headers.location.value, requestUrl).host).toBe(host);
+  });
+
+  test('keeps the query string of a redirect whose path starts with two separators', () => {
+    const querystring = { mode: { value: 'smoke' } };
+
+    expect(locationOf(requestFor('//a/b.html', { querystring }))).toBe('/a/b?mode=smoke');
+  });
+
   test('carries the security headers only when asked to', () => {
     const headers = redirectOf(requestFor('/oled.html')).headers;
 
@@ -113,6 +138,7 @@ describe('CleanUrlsFunction host redirect', () => {
     ['/', 'https://example.com/'],
     ['/docs/quickstart', 'https://example.com/docs/quickstart'],
     ['/docs/quickstart.html', 'https://example.com/docs/quickstart.html'],
+    ['//a/b.html', 'https://example.com//a/b.html'],
   ])('redirects www.example.com for %s to %s, before the .html rule', (uri, location) => {
     const redirect = redirectOf(requestFor(uri, { host: `www.${host}` }));
 

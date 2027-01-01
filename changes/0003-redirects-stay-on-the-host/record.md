@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: approved
+status: in-progress
 timestamp: 2027-01-01T22:05:24Z
 ---
 
@@ -23,5 +23,7 @@ timestamp: 2027-01-01T22:05:24Z
 - 2027-01-01T22:10:48Z [human] approved the spec. The status is `approved`
 - 2027-01-01T22:13:01Z [Claude Code, anthropic/claude-opus-5-6] as the planner, wrote `plan.md`. The status stays
   `approved`
+- 2027-01-01T22:13:23Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, began the work. The status is
+  `in-progress`
 
 ## Amendments
