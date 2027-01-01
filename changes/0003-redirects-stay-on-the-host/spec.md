@@ -2,8 +2,9 @@
 
 ## Context
 
-The clean URLs function answers a path ending in `.html` with a redirect to the same path without it. Unit
-`0001-clean-urls-and-security-headers` specified that redirect for ordinary paths only.
+The clean URLs function answers a path ending in `.html` with a redirect to the same path without it. Requirement
+3.2 of unit `0001-clean-urls-and-security-headers` specified that redirect for every path that ends in `.html`, and says
+nothing of a path that starts with more than one separator. This unit departs from it for such paths alone.
 
 ## Observed behavior
 
