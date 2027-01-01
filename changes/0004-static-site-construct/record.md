@@ -1,7 +1,7 @@
 ---
 kind: feature
-status: approved
-timestamp: 2027-01-01T22:05:24Z
+status: in-progress
+timestamp: 2027-01-01T22:32:36Z
 ---
 
 # Static site construct
