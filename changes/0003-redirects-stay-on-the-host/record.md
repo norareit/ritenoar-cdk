@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: draft
+status: approved
 timestamp: 2027-01-01T22:05:24Z
 ---
 
@@ -20,5 +20,6 @@ timestamp: 2027-01-01T22:05:24Z
 - 2027-01-01T22:10:36Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
   `d2e676420ebebb114e4195a90798d8c3a1d3eaf4` as a delta from `e3cb4bb00229245011b3fa443ded47b16b3a817b`. No findings.
   The review is in `.reviews/0003-redirects-stay-on-the-host/spec-review-2027-01-01T221024Z-openai-gpt-6.3-astra.md`
+- 2027-01-01T22:10:48Z [human] approved the spec. The status is `approved`
 
 ## Amendments
