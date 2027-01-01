@@ -11,7 +11,8 @@ once. Each site is a private S3 bucket behind a CloudFront distribution.
        `https://<canonicalHost><path>`
     2. A path ending in `.html` is a 301 redirect to the same path without `.html` and without a final `/index`, with
        `/` in place of an empty result: `/docs/quickstart.html` to `/docs/quickstart`, `/docs/index.html` to `/docs`
-       and `/index.html` to `/`
+       and `/index.html` to `/`. The redirect stays on the host that was asked: the separators, `/` or `\`, at the start
+       of its path are made one `/`, so `//a/b.html` redirects to `/a/b`
     3. A path other than `/` whose last segment is not empty and holds no dot is passed to the origin with `.html`
        appended, so `/docs/quickstart` asks the bucket for `/docs/quickstart.html`
     4. Every other request is passed to the origin unchanged
@@ -34,7 +35,7 @@ A redirect of the function is answered by the distribution itself, outside its r
 The repository is public, so a site installs it by a git tag with no credentials:
 
 ```sh
-npm install github:norareit/ritenoar-cdk#v0.1.0
+npm install github:norareit/ritenoar-cdk#v0.1.1
 ```
 
 The package compiles itself when it is installed. A site keeps `aws-cdk-lib` and `constructs` as its own dependencies,

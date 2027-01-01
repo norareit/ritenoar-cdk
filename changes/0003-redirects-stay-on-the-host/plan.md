@@ -66,11 +66,11 @@ sentence that the first release is `v0.1.0` stays.
 
 ### Documentation and version
 
-- [ ] In `README.md`, add to rule 2 of `CleanUrlsFunction` that the redirect stays on the host that was asked: the
+- [x] In `README.md`, add to rule 2 of `CleanUrlsFunction` that the redirect stays on the host that was asked: the
   separators, `/` or `\`, at the start of its path are made one `/`, so `//a/b.html` redirects to `/a/b` (R4)
-- [ ] Run `npm version 0.1.1 --no-git-tag-version`, which sets the version in `package.json` and in both places of
+- [x] Run `npm version 0.1.1 --no-git-tag-version`, which sets the version in `package.json` and in both places of
   `package-lock.json` that hold it, and check that the diff of the two files holds nothing else (R5)
-- [ ] In `README.md`, change the tag in the install command to `v0.1.1`, the version this unit sets, and leave the
+- [x] In `README.md`, change the tag in the install command to `v0.1.1`, the version this unit sets, and leave the
   sentence on the first release as it is (R5)
 
 ## Verification
@@ -85,4 +85,4 @@ sentence that the first release is `v0.1.0` stays.
 - [x] `bugfix-0003 Test that redirects stay on the host`: the tasks of "Tests". Only the tests the last of them names
   fail here
 - [x] `bugfix-0003 Keep redirects on the host`: the task of "The fix"
-- [ ] `bugfix-0003 Document the redirect and set the version 0.1.1`: the tasks of "Documentation and version"
+- [x] `bugfix-0003 Document the redirect and set the version 0.1.1`: the tasks of "Documentation and version"
