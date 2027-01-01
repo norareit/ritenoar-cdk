@@ -70,53 +70,53 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 
 ### Tests
 
-- [ ] Add `test/site/index.html` and `test/site/404.html`, each a minimal HTML page (R13)
-- [ ] Write `test/direct-site.ts` with a function that adds to a given stack, directly and without importing
+- [x] Add `test/site/index.html` and `test/site/404.html`, each a minimal HTML page (R13)
+- [x] Write `test/direct-site.ts` with a function that adds to a given stack, directly and without importing
   `src/static-site.ts`, every resource of the table in requirement 12 and the two outputs, with the settings of
   requirements 2 to 11 written out. It uses `CleanUrlsFunction` and `securityHeadersBehavior`, and takes whether to
   include `FontCaching` with its behaviors and `Redirect` (R12, R13)
-- [ ] Write `test/static-site.test.ts`, with a helper that makes the stack of the approach holding a `StaticSite` with
+- [x] Write `test/static-site.test.ts`, with a helper that makes the stack of the approach holding a `StaticSite` with
   the id `Default`, `domainName` `example.com`, `filesDirectory` `test/site` resolved from `__dirname`, and the
   optional props of the case. It checks:
-    - [ ] The site's bucket has versioning `Enabled`, all four public access blocks `true`, and `DeletionPolicy` and
+    - [x] The site's bucket has versioning `Enabled`, all four public access blocks `true`, and `DeletionPolicy` and
       `UpdateReplacePolicy` `Retain`. Its policy has one statement, which allows `s3:GetObject` to
       `cloudfront.amazonaws.com` alone, on the condition that `AWS:SourceArn` is that of the distribution (R2)
-    - [ ] The distribution has the aliases `example.com` and `www.example.com` and the given certificate, and every
+    - [x] The distribution has the aliases `example.com` and `www.example.com` and the given certificate, and every
       behavior has `ViewerProtocolPolicy` `redirect-to-https` (R3)
-    - [ ] The default behavior and each behavior of `immutablePaths` associate the `CleanUrls` function with
+    - [x] The default behavior and each behavior of `immutablePaths` associate the `CleanUrls` function with
       `viewer-request`, and `DefaultRootObject` is `index.html` (R4)
-    - [ ] The handler that `handlerFrom` gives for the function code of the template redirects `/a` on
+    - [x] The handler that `handlerFrom` gives for the function code of the template redirects `/a` on
       `www.example.com` to `https://example.com/a` and `/a.html` on `example.com` to `/a`, both with status 301 and the
       four security headers, and passes `/a` on `example.com` on as `/a.html` (R3, R4, R5)
-    - [ ] Every behavior refers to a response headers policy of the template whose `SecurityHeadersConfig` holds the
+    - [x] Every behavior refers to a response headers policy of the template whose `SecurityHeadersConfig` holds the
       four headers of `securityHeadersBehavior` (R5)
-    - [ ] `CustomErrorResponses` answers 403 and 404 each with `ResponseCode` 404 and `ResponsePagePath` `/404.html`
+    - [x] `CustomErrorResponses` answers 403 and 404 each with `ResponseCode` 404 and `ResponsePagePath` `/404.html`
       (R6)
-    - [ ] With `redirectDomainName` `example.org`, there is a bucket with `RedirectAllRequestsTo` the host
+    - [x] With `redirectDomainName` `example.org`, there is a bucket with `RedirectAllRequestsTo` the host
       `example.com` over `https`, and a distribution with the aliases `example.org` and `www.example.org`, the given
       certificate and `redirect-to-https`. Without it, the template has one bucket, one distribution and two record
       sets (R7)
-    - [ ] With `immutablePaths` `['/fonts/*.woff2', '/assets/*']`, there is a behavior for each pattern, in that order,
+    - [x] With `immutablePaths` `['/fonts/*.woff2', '/assets/*']`, there is a behavior for each pattern, in that order,
       whose policy sends `Cache-Control` `public, max-age=31536000, immutable` with `Override` `true`. Without the prop,
       and with an empty list, there is one response headers policy and no `CacheBehaviors` (R8)
-    - [ ] The `Custom::CDKBucketDeployment` resource has the site's bucket as its destination, `Prune` `true`, the
+    - [x] The `Custom::CDKBucketDeployment` resource has the site's bucket as its destination, `Prune` `true`, the
       site's distribution and `DistributionPaths` `['/*']` (R9)
-    - [ ] The records of `example.com.` and `www.example.com.` are A records with the site's distribution as their
+    - [x] The records of `example.com.` and `www.example.com.` are A records with the site's distribution as their
       alias target. With `redirectDomainName`, those of `example.org.` and `www.example.org.` have the redirecting
       distribution as theirs, and the `missing` of `app.synth().manifest` holds `hosted-zone` lookups for exactly
       `example.com` and `example.org` (R10)
-    - [ ] The outputs are exactly `DistributionId` and `DistributionDomain`, the id and the domain name of the site's
+    - [x] The outputs are exactly `DistributionId` and `DistributionDomain`, the id and the domain name of the site's
       distribution (R11)
-    - [ ] The whole template equals that of a stack with the same name and `env` that holds `test/direct-site.ts`, once
+    - [x] The whole template equals that of a stack with the same name and `env` that holds `test/direct-site.ts`, once
       `Metadata` is removed from each resource, both with the two optional props and without them (R12)
-    - [ ] `domainName` `https://example.com` and `redirectDomainName` `example.org/` each throw an error that starts
+    - [x] `domainName` `https://example.com` and `redirectDomainName` `example.org/` each throw an error that starts
       with `StaticSite: domainName` and `StaticSite: redirectDomainName` and holds the value given (R1)
-- [ ] In `e2e/install.mjs`, write a directory with an `index.html` and a `404.html` to the scratch app, and add to
+- [x] In `e2e/install.mjs`, write a directory with an `index.html` and a `404.html` to the scratch app, and add to
   `appSource` a second stack `StaticSite` with the `env` and the certificate of the approach and a `StaticSite` with the
   id `Default` and all props. Print the templates of both stacks as one JSON object. Keep the checks of the first stack
   as they are, and check that the second has two distributions, a `Custom::CDKBucketDeployment` and the outputs
   `DistributionId` and `DistributionDomain` (R14, R16)
-- [ ] Run `npm test` and see `test/static-site.test.ts` fail on the missing export, and every other test file pass
+- [x] Run `npm test` and see `test/static-site.test.ts` fail on the missing export, and every other test file pass
   (R13)
 
 ### The construct
@@ -179,7 +179,7 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 ## Commit Points
 
 - [x] `feature-0004 Share the host name check`: the tasks of "Preparation". Every test passes
-- [ ] `feature-0004 Test the static site construct`: the tasks of "Tests". Only `test/static-site.test.ts` and the
+- [x] `feature-0004 Test the static site construct`: the tasks of "Tests". Only `test/static-site.test.ts` and the
   end-to-end test fail here
 - [ ] `feature-0004 Add the static site construct`: the tasks of "The construct"
 - [ ] `feature-0004 Document the static site construct and set the version 0.2.0`: the tasks of "Documentation and

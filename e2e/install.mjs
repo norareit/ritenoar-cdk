@@ -1,7 +1,7 @@
 // Installs the committed HEAD of this repository into a scratch CDK app as a git dependency, which runs the clone,
 // `prepare` and pack that a `github:` install by tag runs, and checks what the app then gets.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,13 +32,14 @@ function checkSingleCopy(app, name) {
 }
 
 const appSource = `import { App, Stack } from 'aws-cdk-lib';
+import { Certificate } from 'aws-cdk-lib/aws-certificatemanager';
 import {
   Distribution,
   FunctionEventType,
   ResponseHeadersPolicy,
 } from 'aws-cdk-lib/aws-cloudfront';
 import { HttpOrigin } from 'aws-cdk-lib/aws-cloudfront-origins';
-import { CleanUrlsFunction, securityHeadersBehavior } from '@ritenoar/cdk';
+import { CleanUrlsFunction, securityHeadersBehavior, StaticSite } from '@ritenoar/cdk';
 
 const app = new App();
 const stack = new Stack(app, 'Site');
@@ -51,10 +52,50 @@ new Distribution(stack, 'Distribution', {
     responseHeadersPolicy: new ResponseHeadersPolicy(stack, 'Headers', { securityHeadersBehavior }),
   },
 });
-console.log(JSON.stringify(app.synth().getStackByName('Site').template));
+const siteStack = new Stack(app, 'StaticSite', { env: { account: 'test-account', region: 'eu-west-1' } });
+new StaticSite(siteStack, 'Default', {
+  domainName: 'example.com',
+  certificate: Certificate.fromCertificateArn(
+    siteStack,
+    'Certificate',
+    'arn:aws:acm:us-east-1:test-account:certificate/example',
+  ),
+  filesDirectory: 'site',
+  redirectDomainName: 'example.org',
+  immutablePaths: ['/fonts/*.woff2'],
+});
+const assembly = app.synth();
+console.log(
+  JSON.stringify({
+    exports: assembly.getStackByName('Site').template,
+    staticSite: assembly.getStackByName('StaticSite').template,
+  }),
+);
 `;
 
-function checkTemplate(template) {
+function writeSiteFiles(directory) {
+  mkdirSync(directory);
+  for (const page of ['index.html', '404.html']) {
+    writeFileSync(join(directory, page), '<!doctype html><title>Page</title>');
+  }
+}
+
+function checkStaticSiteTemplate(template) {
+  const types = Object.values(template.Resources).map((resource) => resource.Type);
+  if (types.filter((type) => type === 'AWS::CloudFront::Distribution').length !== 2) {
+    fail('expected two AWS::CloudFront::Distribution resources in the StaticSite stack');
+  }
+  if (!types.includes('Custom::CDKBucketDeployment')) {
+    fail('expected a Custom::CDKBucketDeployment resource in the StaticSite stack');
+  }
+  for (const output of ['DistributionId', 'DistributionDomain']) {
+    if (template.Outputs?.[output] === undefined) {
+      fail(`the StaticSite stack has no output ${output}`);
+    }
+  }
+}
+
+function checkExportsTemplate(template) {
   const resources = Object.values(template.Resources);
   const ofType = (type) => resources.filter((resource) => resource.Type === type);
   const functions = ofType('AWS::CloudFront::Function');
@@ -100,13 +141,16 @@ function main() {
     checkSingleCopy(app, 'aws-cdk-lib');
     checkSingleCopy(app, 'constructs');
 
+    writeSiteFiles(join(app, 'site'));
     writeFileSync(join(app, 'app.ts'), appSource);
     run(
       join(app, 'node_modules', '.bin', 'tsc'),
       ['--strict', '--target', 'ES2020', '--module', 'commonjs', '--moduleResolution', 'node', '--skipLibCheck', 'app.ts'],
       app,
     );
-    checkTemplate(JSON.parse(run('node', ['app.js'], app)));
+    const templates = JSON.parse(run('node', ['app.js'], app));
+    checkExportsTemplate(templates.exports);
+    checkStaticSiteTemplate(templates.staticSite);
     console.log(`e2e/install.mjs: passed on ${commit}`);
   } finally {
     rmSync(app, { recursive: true, force: true });
