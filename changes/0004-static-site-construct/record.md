@@ -106,5 +106,10 @@ timestamp: 2027-01-01T22:32:36Z
   `withoutMetadata` returns passed `npx tsc --noEmit`. With the fix `tsc` rejected it. The line was not committed
 - 2027-01-01T22:49:07Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, at `35a7f6b`, `npm test` passed
   103 tests, and `npm run test:e2e` and `npm run check-changes` passed
+- 2027-01-01T22:50:00Z [Claude Code, anthropic/claude-opus-5-6] as the reviewer, reviewed the unit at `8e59d9e` for
+  merging, as a delta review from `aa044c7`. Returned no findings. The review is in
+  `.reviews/0004-static-site-construct/review-2027-01-01T225000Z-anthropic-claude-opus-5-6.md`. Nothing was deployed, so
+  did not verify how CloudFront answers, among it which response headers policy the 404 page gets for a missing file
+  that matches `immutablePaths`
 
 ## Amendments
