@@ -153,8 +153,9 @@ new Distribution(this, 'Distribution', {
 
 ## Moving a live site
 
-A stack that holds the resources of a site directly moves to `StaticSite` without replacing them, as long as it holds
-them under these construct ids:
+A stack that holds the resources of a site directly keeps their logical IDs when it moves to `StaticSite`, as long as
+it holds them under the construct ids below. The ids do not keep the settings: a resource with a setting that differs
+from the construct's and that cannot be changed in place is replaced all the same.
 
 | Construct id      | What it is                                          |
 |-------------------|-----------------------------------------------------|

@@ -178,7 +178,7 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 ## Review round 2
 
 - [x] In `test/static-site.test.ts`, type what `withoutMetadata` returns, so that its resources are not `any` (`C1`)
-- [ ] In `README.md`, say in the opening of "Moving a live site" that the construct ids keep the logical IDs and not
+- [x] In `README.md`, say in the opening of "Moving a live site" that the construct ids keep the logical IDs and not
   the settings (`S1`)
 
 ## Verification
