@@ -46,5 +46,10 @@ timestamp: 2027-01-01T22:05:24Z
   `ca9c9239f5fadd2363a0f96b85001f35dab92e18` for merging as a full review. No findings. The review is in
   `.reviews/0003-redirects-stay-on-the-host/review-2027-01-01T221540Z-openai-gpt-6.3-astra.md`. The `v0.1.0` tag was
   unavailable locally. Verified the regression failures at `e1a2c85` with `edge/` and `src/` identical to `5b48130`
+- 2027-01-01T22:16:23Z [Claude Code, anthropic/claude-sonnet-5-6] as the review-merger, merged the reviews of the unit
+  at `ca9c923` into one. Returned no findings. Blocking findings: none. The merged review is
+  `.reviews/0003-redirects-stay-on-the-host/merged-2027-01-01T221623Z-anthropic-claude-sonnet-5-6.md`, of the source
+  reviews `review-2027-01-01T221538Z-anthropic-claude-opus-5-6.md`, `review-2027-01-01T221540Z-openai-gpt-6.3-astra.md`
+  and `review-2027-01-01T221600Z-openai-gpt-6.2-sol.md`. None was left out
 
 ## Amendments
