@@ -36,5 +36,10 @@ timestamp: 2027-01-01T22:32:36Z
   passed. `git diff origin/master` showed no change to `edge`, `src/security-headers.ts` or
   `test/clean-urls-function.test.ts`. Nothing was deployed, so the behavior of the site on CloudFront itself is not
   verified
+- 2027-01-01T22:38:29Z [Claude Code, anthropic/claude-opus-5-6] as the reviewer, reviewed the unit at `adfcb86` for
+  merging, as a full review. Returned `S1`, `P1`, `C1` and `C2`. The findings are in
+  `.reviews/0004-static-site-construct/review-2027-01-01T223826Z-anthropic-claude-opus-5-6.md`. Nothing was deployed, so
+  did not verify how CloudFront answers, among it which response headers policy the 404 page gets for a missing file
+  that matches `immutablePaths`
 
 ## Amendments
