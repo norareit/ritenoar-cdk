@@ -60,7 +60,9 @@ A redirect of the function is answered by the distribution itself, outside its r
   made.
 
   The files that match a pattern of `immutablePaths`, such as `/fonts/*.woff2`, are sent with
-  `Cache-Control: public, max-age=31536000, immutable`. Without patterns, no resource for this is made.
+  `Cache-Control: public, max-age=31536000, immutable`. Without patterns, no resource for this is made. A pattern that
+  ends in `.html` gives no page this header, since a page is requested by its clean URL. For pages, name a pattern that
+  their clean URLs match, such as `/releases/*`.
 
 ## Installing
 
@@ -72,8 +74,10 @@ npm install github:norareit/ritenoar-cdk#v0.2.0
 
 The package compiles itself when it is installed. A site keeps `aws-cdk-lib` and `constructs` as its own dependencies,
 which the package takes as peer dependencies (`aws-cdk-lib` `^2.156.0` and `constructs` `^10.0.0`) and does not
-install a copy of. Recent npm versions warn that the package's `prepare` script is not covered by `allowScripts`. The
-script still runs.
+install a copy of. The lower bound of `aws-cdk-lib` is that of `StaticSite`, and holds for the whole package: a site on
+an older version updates `aws-cdk-lib` to take release `0.2.0` or later, also when it uses only the smaller exports.
+Recent npm versions warn that the package's `prepare` script is not covered by `allowScripts`. The script still
+runs.
 
 To move a site to a newer release, change the tag in its `package.json` and run `npm install`, which updates its
 lockfile. The lockfile holds the commit a tag resolved to, so `npm ci` installs that commit even if a tag is moved.
@@ -169,9 +173,10 @@ them under these construct ids:
 2. Make sure the directory of files has a `404.html`
 3. Run `cdk diff`, and deploy only after it shows no replacement of a bucket, distribution or record
 
-A resource that `cdk diff` shows as replaced, or as removed and added, had another construct id. Do not deploy the site
-until that is resolved. These ids are part of the package's contract, and a release that changed one would be a
-breaking change.
+A resource that `cdk diff` shows as replaced, or as removed and added, had another construct id, or, when it is shown as
+replaced, a setting that differs from the construct's and that cannot be changed in place, such as a `bucketName`. Do
+not deploy the site until that is resolved. These ids are part of the package's contract, and a release that changed one
+would be a breaking change.
 
 ## Releasing
 

@@ -172,7 +172,7 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 
 - [x] In `test/static-site.test.ts`, type the parts of the template that the tests read, with no `any`, and make
   `withoutMetadata` return a copy (`C1`, `C2`)
-- [ ] In `README.md`, name a changed setting as the other cause of a replacement in "Moving a live site" (`S1`), and
+- [x] In `README.md`, name a changed setting as the other cause of a replacement in "Moving a live site" (`S1`), and
   state the two limits of `immutablePaths` and of the peer range (`S2`, `P1`)
 
 ## Verification
