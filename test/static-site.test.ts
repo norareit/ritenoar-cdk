@@ -3,7 +3,7 @@ import { Template } from 'aws-cdk-lib/assertions';
 import { Certificate } from 'aws-cdk-lib/aws-certificatemanager';
 import { join } from 'path';
 import { StaticSite, StaticSiteProps } from '../src';
-import { FunctionEvent, handlerFrom, Redirect } from './deployed-handler';
+import { DeployedFunction, FunctionEvent, handlerFrom, Redirect } from './deployed-handler';
 import { addDirectSite } from './direct-site';
 
 const certificateArn = 'arn:aws:acm:us-east-1:test-account:certificate/example';
@@ -12,19 +12,64 @@ const withEverything = { redirectDomainName: 'example.org', immutablePaths: ['/f
 
 type Options = Partial<StaticSiteProps>;
 
-interface Resource {
-  Type: string;
-  Properties: any;
+interface Reference {
+  Ref: string;
+}
+
+interface Behavior {
+  PathPattern?: string;
+  ViewerProtocolPolicy: string;
+  FunctionAssociations?: unknown;
+  ResponseHeadersPolicyId: Reference;
+}
+
+interface DistributionConfig {
+  Aliases: string[];
+  ViewerCertificate: { AcmCertificateArn: string };
+  DefaultRootObject?: string;
+  CustomErrorResponses?: unknown;
+  DefaultCacheBehavior: Behavior;
+  CacheBehaviors?: Behavior[];
+}
+
+/** The properties the tests read, by the type of the resource that holds them. */
+interface Properties {
+  'AWS::CloudFront::Distribution': { DistributionConfig: DistributionConfig };
+  'AWS::CloudFront::Function': DeployedFunction['Properties'];
+  'AWS::CloudFront::ResponseHeadersPolicy': {
+    ResponseHeadersPolicyConfig: { SecurityHeadersConfig: unknown; CustomHeadersConfig?: { Items: unknown } };
+  };
+  'AWS::Route53::RecordSet': { Name: string; Type: string; AliasTarget?: { DNSName: unknown } };
+  'AWS::S3::Bucket': {
+    VersioningConfiguration?: unknown;
+    PublicAccessBlockConfiguration?: unknown;
+    WebsiteConfiguration?: { RedirectAllRequestsTo?: unknown };
+  };
+  'AWS::S3::BucketPolicy': {
+    Bucket: Reference;
+    PolicyDocument: { Statement: { Condition: { StringEquals: Record<string, unknown> } }[] };
+  };
+  'Custom::CDKBucketDeployment': Record<string, unknown>;
+}
+
+interface Resource<Type extends keyof Properties = keyof Properties> {
+  Type: Type;
+  Properties: Properties[Type];
   Metadata?: unknown;
   DeletionPolicy?: string;
   UpdateReplacePolicy?: string;
+}
+
+interface SynthesizedTemplate {
+  Resources: Record<string, Resource>;
+  Outputs?: Record<string, unknown>;
 }
 
 function stackWith(add: (stack: Stack) => void) {
   const app = new App();
   const stack = new Stack(app, 'Site', { env: { account: 'test-account', region: 'eu-west-1' } });
   add(stack);
-  return { app, template: Template.fromStack(stack).toJSON() };
+  return { app, template: Template.fromStack(stack).toJSON() as SynthesizedTemplate };
 }
 
 function importCertificate(stack: Stack) {
@@ -42,11 +87,15 @@ function siteWith(options: Options = {}) {
   });
 }
 
-function ofType(template: any, type: string): [string, Resource][] {
-  return Object.entries(template.Resources as Record<string, Resource>).filter(([, resource]) => resource.Type === type);
+function ofType<Type extends keyof Properties>(
+  template: SynthesizedTemplate,
+  type: Type,
+): [string, Resource<Type>][] {
+  const resources = Object.entries(template.Resources);
+  return resources.filter((entry): entry is [string, Resource<Type>] => entry[1].Type === type);
 }
 
-function distributionFor(template: any, alias: string) {
+function distributionFor(template: SynthesizedTemplate, alias: string) {
   const found = ofType(template, 'AWS::CloudFront::Distribution').find(([, resource]) =>
     resource.Properties.DistributionConfig.Aliases.includes(alias),
   );
@@ -57,17 +106,23 @@ function distributionFor(template: any, alias: string) {
   return { id, config: resource.Properties.DistributionConfig };
 }
 
-function behaviorsOf(template: any): any[] {
+function behaviorsOf(template: SynthesizedTemplate): Behavior[] {
   const { config } = distributionFor(template, 'example.com');
   return [config.DefaultCacheBehavior, ...(config.CacheBehaviors ?? [])];
 }
 
-function siteBucketOf(template: any): [string, Resource] {
+function siteBucketOf(template: SynthesizedTemplate) {
   return ofType(template, 'AWS::S3::Bucket').find(([id]) => id.startsWith('SiteBucket'))!;
 }
 
-function policyOf(template: any, behavior: any) {
-  return template.Resources[behavior.ResponseHeadersPolicyId.Ref].Properties.ResponseHeadersPolicyConfig;
+function policyOf(template: SynthesizedTemplate, behavior: Behavior) {
+  const policies = new Map(ofType(template, 'AWS::CloudFront::ResponseHeadersPolicy'));
+  return policies.get(behavior.ResponseHeadersPolicyId.Ref)!.Properties.ResponseHeadersPolicyConfig;
+}
+
+function withoutMetadata(template: SynthesizedTemplate) {
+  const resources = Object.entries(template.Resources).map(([id, { Metadata, ...resource }]) => [id, resource]);
+  return { ...template, Resources: Object.fromEntries(resources) };
 }
 
 describe('StaticSite', () => {
@@ -171,7 +226,7 @@ describe('StaticSite', () => {
     );
 
     expect(redirecting).toHaveLength(1);
-    expect(redirecting[0][1].Properties.WebsiteConfiguration.RedirectAllRequestsTo).toEqual({
+    expect(redirecting[0][1].Properties.WebsiteConfiguration?.RedirectAllRequestsTo).toEqual({
       HostName: 'example.com',
       Protocol: 'https',
     });
@@ -187,11 +242,11 @@ describe('StaticSite', () => {
   });
 
   test('sends the files of each pattern as immutable', () => {
-    const { CacheBehaviors: behaviors } = site.config;
+    const behaviors = site.config.CacheBehaviors!;
 
-    expect(behaviors.map((behavior: any) => behavior.PathPattern)).toEqual(withEverything.immutablePaths);
+    expect(behaviors.map((behavior) => behavior.PathPattern)).toEqual(withEverything.immutablePaths);
     for (const behavior of behaviors) {
-      expect(policyOf(template, behavior).CustomHeadersConfig.Items).toEqual([
+      expect(policyOf(template, behavior).CustomHeadersConfig?.Items).toEqual([
         { Header: 'Cache-Control', Value: 'public, max-age=31536000, immutable', Override: true },
       ]);
     }
@@ -219,7 +274,7 @@ describe('StaticSite', () => {
   test('makes the records of both domains in the zones looked up by name', () => {
     const records = ofType(template, 'AWS::Route53::RecordSet').map(([, record]) => record.Properties);
     const targetOf = (name: string) =>
-      records.find((record) => record.Name === name && record.Type === 'A')?.AliasTarget.DNSName;
+      records.find((record) => record.Name === name && record.Type === 'A')?.AliasTarget?.DNSName;
     const domainNameOf = (id: string) => ({ 'Fn::GetAtt': [id, 'DomainName'] });
     const redirect = distributionFor(template, 'example.org');
     const lookups = app.synth().manifest.missing ?? [];
@@ -246,12 +301,6 @@ describe('StaticSite', () => {
     ['with', withEverything],
     ['without', {}],
   ])('synthesizes the template of a stack that holds the resources directly, %s the optional props', (_case, options) => {
-    const withoutMetadata = (synthesized: any) => {
-      for (const resource of Object.values(synthesized.Resources as Record<string, Resource>)) {
-        delete resource.Metadata;
-      }
-      return synthesized;
-    };
     const direct = stackWith((stack) =>
       addDirectSite(stack, { certificate: importCertificate(stack), filesDirectory, ...options }),
     ).template;

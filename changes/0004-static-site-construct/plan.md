@@ -168,6 +168,13 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 - [x] Run `npm version 0.2.0 --no-git-tag-version`, check that it changes nothing but the version in `package.json` and
   the two places of `package-lock.json`, and change the tag in the install command of `README.md` to `v0.2.0` (R17)
 
+## Review round 1
+
+- [x] In `test/static-site.test.ts`, type the parts of the template that the tests read, with no `any`, and make
+  `withoutMetadata` return a copy (`C1`, `C2`)
+- [ ] In `README.md`, name a changed setting as the other cause of a replacement in "Moving a live site" (`S1`), and
+  state the two limits of `immutablePaths` and of the peer range (`S2`, `P1`)
+
 ## Verification
 
 - [x] `npm ci` installs and builds with no error
