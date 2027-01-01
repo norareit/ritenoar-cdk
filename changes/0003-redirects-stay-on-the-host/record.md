@@ -17,5 +17,8 @@ timestamp: 2027-01-01T22:05:24Z
   `e3cb4bb00229245011b3fa443ded47b16b3a817b`, as the human asked. F1 is accepted: the context of `spec.md` now says that
   requirement 3.2 of unit 0001 covers every path that ends in `.html`, and that this unit departs from it only for a
   path that starts with more than one separator. No requirement changed. The status stays `draft`
+- 2027-01-01T22:10:36Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `d2e676420ebebb114e4195a90798d8c3a1d3eaf4` as a delta from `e3cb4bb00229245011b3fa443ded47b16b3a817b`. No findings.
+  The review is in `.reviews/0003-redirects-stay-on-the-host/spec-review-2027-01-01T221024Z-openai-gpt-6.3-astra.md`
 
 ## Amendments
