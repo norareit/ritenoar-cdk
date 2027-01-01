@@ -55,5 +55,24 @@ timestamp: 2027-01-01T22:32:36Z
   source reviews `review-2027-01-01T223826Z-anthropic-claude-opus-5-6.md`,
   `review-2027-01-01T223854Z-openai-gpt-6.2-sol.md` and `review-2027-01-01T223851Z-openai-gpt-6.3-astra.md`. None was
   left out
+- 2027-01-01T22:42:00Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, accepted `S1`, `C1` and `C2` by
+  the definition of the orchestrator, and fixed them. The plan gains the tasks of "Review round 1" for these and for the
+  README's statement of the limits behind `S2` and `P1`
+- 2027-01-01T22:42:00Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, regression run of `C1`: none, the
+  finding is about the types of the tests, which no run of them shows. `npx tsc --noEmit` passes with the `any` types
+  gone
+- 2027-01-01T22:42:00Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, regression run of `C2`: none, the
+  helper is test code whose callers passed it fresh templates, so no test failed by it
+- 2027-01-01T22:42:00Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, proposed to decline `S2`:
+  CloudFront picks the behavior by the path the viewer asks for, and requirement 4 sends a page's viewer to its clean
+  URL, which a pattern ending in `.html` does not match. Covering it would take new machinery on every site, such as a
+  function on the viewer responses or cache headers set at upload, for HTML pages whose URL changes with their content,
+  and a pattern such as `/releases/*` already serves them. The README states the limit, and requirement 8 stays false
+  for such a pattern unless the human accepts the limit
+- 2027-01-01T22:42:01Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, proposed to decline `P1`: the two
+  smaller exports behave as before, and requirement 16 says no more. `StaticSite` needs `aws-cdk-lib` 2.156.0: with
+  2.155.0 installed the built package loads and `S3BucketOrigin` is undefined. A package has one peer range, so keeping
+  `^2.150.0` would declare versions on which `StaticSite` fails, and need a version check of its own. A site below the
+  bound updates `aws-cdk-lib`, as the README now says. The human has not agreed to the higher bound yet
 
 ## Amendments
