@@ -34,5 +34,9 @@ timestamp: 2027-01-01T22:05:24Z
   `npm test` passed 85 of 85 tests, `npm run test:e2e` and `npm run check-changes` passed, and
   `git diff origin/master -- edge` showed a change in the `.html` branch of `handler` alone. The status stays
   `in-progress`
+- 2027-01-01T22:15:38Z [Claude Code, anthropic/claude-opus-5-6] as the reviewer, reviewed the unit at `ca9c923` for
+  merging, as a full review. Returned no findings. The review is in
+  `.reviews/0003-redirects-stay-on-the-host/review-2027-01-01T221538Z-anthropic-claude-opus-5-6.md`. Did not verify
+  against the tag `v0.1.0`, which is not in this clone, nor on the CloudFront runtime
 
 ## Amendments
