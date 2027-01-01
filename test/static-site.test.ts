@@ -120,8 +120,10 @@ function policyOf(template: SynthesizedTemplate, behavior: Behavior) {
   return policies.get(behavior.ResponseHeadersPolicyId.Ref)!.Properties.ResponseHeadersPolicyConfig;
 }
 
-function withoutMetadata(template: SynthesizedTemplate) {
-  const resources = Object.entries(template.Resources).map(([id, { Metadata, ...resource }]) => [id, resource]);
+function withoutMetadata(template: SynthesizedTemplate): SynthesizedTemplate {
+  const resources = Object.entries(template.Resources).map(
+    ([id, { Metadata, ...resource }]) => [id, resource] as const,
+  );
   return { ...template, Resources: Object.fromEntries(resources) };
 }
 
