@@ -16,5 +16,8 @@ timestamp: 2027-01-01T22:05:24Z
   at `f2d05f2`. Returned `F1`, `F2`, `F3`, `F4` and `F5`. The findings are in
   `.reviews/0004-static-site-construct/spec-review-2027-01-01T222406Z-openai-gpt-6.3-astra.md`. Could not check scope
   against the original request, which was unavailable.
+- 2027-01-01T22:26:48Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, accepted and corrected `F1`, `F2`,
+  `F3`, `F4` and `F5` in the spec, after the human asked the specifier to process the findings and to bring back only
+  those that need a decision. `F1` and `F3` follow what the existing site stacks do
 
 ## Amendments

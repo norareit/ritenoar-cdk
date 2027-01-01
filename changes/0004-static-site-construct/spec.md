@@ -24,15 +24,18 @@ output stayed the same.
 2. The files are in a versioned bucket that blocks all public access and is kept when the stack is deleted. Of the
    visitors' requests, only those through the distribution can read them
 3. The site answers over HTTPS on its domain. HTTP is redirected to HTTPS, and `www.<domain>` to the domain
-4. Pages have clean URLs as `CleanUrlsFunction` gives them, on every path of the site
+4. Pages have clean URLs as `CleanUrlsFunction` gives them, on every path of the site, and `/` is
+   answered with the site's `/index.html`
 5. Every answer of the site's distribution over HTTPS, redirects included, carries the security headers of
    `securityHeadersBehavior`
-6. A path with no file is answered with status 404 and the site's `/404.html`
+6. A path with no file, once the redirects of requirements 3 and 4 are followed, is answered with status 404 and the
+   site's `/404.html`
 7. With another domain given, that domain and its `www.` are permanently redirected to the site's domain with the path
    kept, over HTTP and HTTPS. Without it, no resource for a redirect is made
 8. Files that match a pattern of requirement 1.5 are sent with `Cache-Control: public, max-age=31536000, immutable`.
    Without patterns, no resource for this is made
-9. A deployment uploads the files and leaves CloudFront serving the new ones
+9. A deployment uploads the files and leaves CloudFront serving the new ones. A file that is no longer in the
+   directory is removed from the site
 10. Route 53 records for the domain and its `www.`, and for those of the other domain, are made in the hosted zones of
     the two domains, which the construct looks up by name
 11. The stack has the outputs `DistributionId` and `DistributionDomain` when the construct has the id `Default`
@@ -73,16 +76,19 @@ output stayed the same.
 - **The certificate is given, not made.** It has to be in `us-east-1`, and so in another stack than a site elsewhere
 - **One other domain, not a list.** No site has two, and the single id `Redirect` keeps the existing resource. Each
   domain of a list needs an `HttpsRedirect` of its own, since one takes a single hosted zone, and so an id of its own.
-  Ids by position change when the list is reordered, and ids by domain name lose the existing `Redirect`: both replace
-  a live distribution. A site with a second such domain adds an `HttpsRedirect` beside the construct in its stack
+  Ids by domain name lose the existing `Redirect`, which replaces a live distribution. Ids by position keep the
+  distributions, but reordering the list moves a domain name from one live distribution to another, which CloudFront
+  refuses while the other still holds it. A site with a second such domain adds an `HttpsRedirect` beside the construct
+  in its stack
 - **The redirect of the other domain need not keep the query string or carry the security headers.** It is made by the
   `HttpsRedirect` of CDK, which does neither. Another distribution with a function of its own was rejected as more to
   maintain for a domain that only forwards
 - **The clean URLs function runs on the files of requirement 1.5 as well**, so that `www.` is redirected there too
 - **This unit is built after `0003-redirects-stay-on-the-host`**, so that the construct never ships without that fix
-- **Supported usage**: a CDK app whose owner has the hosted zones of its domains in the account they deploy to, with
-  one site in a stack. Everything in the directory of files is public. The construct protects the bucket from being
-  read or changed by visitors, and not from someone with access to the AWS account
+- **Supported usage**: a CDK app whose owner has the hosted zones of its domains in the account they deploy to, with one
+  site in a stack that names its account and region, which CDK needs to look up a hosted zone. Everything in the
+  directory of files is public. The construct protects the bucket from being read or changed by visitors, and not from
+  someone with access to the AWS account
 
 ## Non-goals
 
