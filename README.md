@@ -30,12 +30,44 @@ A redirect of the function is answered by the distribution itself, outside its r
 `securityHeaders: true` each redirect therefore carries the same four headers, made from the same definition as
 `securityHeadersBehavior`, so that a redirect and every other answer of a site send the same values.
 
+* `StaticSite`, a construct for a whole static site in the stack it is added to. It makes:
+    * a versioned bucket for the files that blocks all public access, is kept when the stack is deleted and that, of the
+      visitors' requests, only those through the distribution can read
+    * a distribution that answers on the domain and its `www.` over HTTPS, redirects HTTP to HTTPS, has the clean URLs
+      and the `www.` redirect of `CleanUrlsFunction`, answers `/` with `/index.html`, sends the headers of
+      `securityHeadersBehavior` with every answer over HTTPS and answers a path with no file with status 404 and
+      `/404.html`
+    * the upload of the files, which removes from the site a file that is no longer in the directory and leaves
+      CloudFront serving the new ones
+    * the Route 53 records of the domain and its `www.`, in the hosted zone of the domain, which it looks up by name
+    * the outputs `DistributionId` and `DistributionDomain`, under these names when its id is `Default`
+
+  Its props are:
+
+  | Prop                 | What it is                                                                     |
+  |----------------------|--------------------------------------------------------------------------------|
+  | `domainName`         | The domain of the site, such as `example.com`                                  |
+  | `certificate`        | A certificate in `us-east-1` that covers every host the site answers on        |
+  | `filesDirectory`     | The directory with the site's files. Everything in it is public                |
+  | `redirectDomainName` | Optional: one other domain that redirects to the site                          |
+  | `immutablePaths`     | Optional: path patterns of files whose URL changes with their content          |
+
+  The directory needs an `index.html` and a `404.html`.
+
+  With `redirectDomainName`, that domain and its `www.` are permanently redirected to the site's domain with the path
+  kept, over HTTP and HTTPS, and get records in their own hosted zone. That redirect is the `HttpsRedirect` of CDK,
+  which keeps no query string and sends none of the security headers. Without the prop, no resource for a redirect is
+  made.
+
+  The files that match a pattern of `immutablePaths`, such as `/fonts/*.woff2`, are sent with
+  `Cache-Control: public, max-age=31536000, immutable`. Without patterns, no resource for this is made.
+
 ## Installing
 
 The repository is public, so a site installs it by a git tag with no credentials:
 
 ```sh
-npm install github:norareit/ritenoar-cdk#v0.1.1
+npm install github:norareit/ritenoar-cdk#v0.2.0
 ```
 
 The package compiles itself when it is installed. A site keeps `aws-cdk-lib` and `constructs` as its own dependencies,
@@ -48,7 +80,36 @@ lockfile. The lockfile holds the commit a tag resolved to, so `npm ci` installs 
 
 ## Using the exports
 
-A site with security headers and a canonical host:
+A new site is a stack with one `StaticSite` with the id `Default`:
+
+```ts
+import { App, Stack } from 'aws-cdk-lib';
+import { Certificate } from 'aws-cdk-lib/aws-certificatemanager';
+import { StaticSite } from '@ritenoar/cdk';
+
+const app = new App();
+const stack = new Stack(app, 'Site', {
+  env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: 'us-east-1' },
+});
+
+new StaticSite(stack, 'Default', {
+  domainName: 'example.com',
+  certificate: Certificate.fromCertificateArn(stack, 'Certificate', process.env.CERTIFICATE_ARN!),
+  filesDirectory: 'site',
+  redirectDomainName: 'example.org',
+  immutablePaths: ['/fonts/*.woff2'],
+});
+```
+
+* The stack names its account and region in `env`, since the hosted zones of the domains are looked up in them. Those
+  zones are in the account the app deploys to
+* The certificate is in `us-east-1` and covers every host: the domain, the other domain and the `www.` of each. A stack
+  in another region takes it from a stack in `us-east-1`, with `crossRegionReferences: true` on both stacks
+* A stack holds one site with the id `Default`. CDK leaves that id out of logical IDs, so a second would collide with it
+* A second redirecting domain is an `HttpsRedirect` of `aws-cdk-lib/aws-route53-patterns` beside the construct, under
+  an id other than `Redirect`
+
+A site that makes its own distribution uses the two smaller exports. With security headers and a canonical host:
 
 ```ts
 import { Distribution, FunctionEventType, ResponseHeadersPolicy } from 'aws-cdk-lib/aws-cloudfront';
@@ -86,6 +147,32 @@ new Distribution(this, 'Distribution', {
 });
 ```
 
+## Moving a live site
+
+A stack that holds the resources of a site directly moves to `StaticSite` without replacing them, as long as it holds
+them under these construct ids:
+
+| Construct id      | What it is                                          |
+|-------------------|-----------------------------------------------------|
+| `SiteBucket`      | The bucket                                          |
+| `CleanUrls`       | The clean URLs function                             |
+| `SecurityHeaders` | The response headers policy of pages                |
+| `FontCaching`     | The response headers policy of the immutable files  |
+| `Distribution`    | The distribution                                    |
+| `DeployWebsite`   | The upload of the files                             |
+| `AliasRecord`     | The record of the domain                            |
+| `WwwAliasRecord`  | The record of `www.`                                |
+| `Redirect`        | The `HttpsRedirect` of the other domain             |
+
+1. Replace the stack's own resources and its two outputs by a `StaticSite` with the id `Default`. Keep the stack name,
+   the certificate and the records of the site's own, such as a domain verification
+2. Make sure the directory of files has a `404.html`
+3. Run `cdk diff`, and deploy only after it shows no replacement of a bucket, distribution or record
+
+A resource that `cdk diff` shows as replaced, or as removed and added, had another construct id. Do not deploy the site
+until that is resolved. These ids are part of the package's contract, and a release that changed one would be a
+breaking change.
+
 ## Releasing
 
 A release is a git tag `v<version>` on a commit whose `package.json` holds that version. A unit sets the new `version`
@@ -96,5 +183,6 @@ in `package.json`. Once it is merged, the tag `v<version>` is made on the merge 
 
 * `npm ci` installs the dependencies and builds the package through `prepare`
 * `npm test` runs the unit tests
-* `npm run test:e2e` installs the committed `HEAD` into a scratch CDK app and synthesizes a stack with both exports
+* `npm run test:e2e` installs the committed `HEAD` into a scratch CDK app and synthesizes a stack with the two smaller
+  exports and one with a `StaticSite`
 * `npm run check-changes` checks the change records

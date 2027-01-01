@@ -148,24 +148,24 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 
 ### Documentation and version
 
-- [ ] In "What the package holds" of `README.md`, describe `StaticSite`: what it makes, its props, what it does without
+- [x] In "What the package holds" of `README.md`, describe `StaticSite`: what it makes, its props, what it does without
   each optional one, and that the directory of files needs an `index.html` and a `404.html` (R15)
-- [ ] In "Using the exports" of `README.md`, add as the first example a stack of a new site with a `StaticSite` with the
+- [x] In "Using the exports" of `README.md`, add as the first example a stack of a new site with a `StaticSite` with the
   id `Default`, and keep the two present examples for a site that makes its own distribution. The stack has the `env` of
   `process.env.CDK_DEFAULT_ACCOUNT` and a region, with the reason: the hosted zones are looked up. Say that the
   certificate is in `us-east-1` and covers every host, that a stack in another region takes it from a stack there with
   `crossRegionReferences`, that a stack holds one site with the id `Default`, and that a second redirecting domain is an
   `HttpsRedirect` beside the construct under an id other than `Redirect` (R15)
-- [ ] Add a section "Moving a live site" to `README.md`: the table of construct ids from requirement 12; that the stack
+- [x] Add a section "Moving a live site" to `README.md`: the table of construct ids from requirement 12; that the stack
   replaces its own resources and its two outputs by a `StaticSite` with the id `Default`, keeping its stack name,
   certificate and own records; that the site has a `404.html`; and that it is deployed only after `cdk diff` shows no
   replacement of a bucket, distribution or record. A resource that `cdk diff` shows as replaced, or as removed and
   added, had another construct id, and the site is not deployed until that is resolved (R15)
-- [ ] Change the line on `npm run test:e2e` in "Developing" of `README.md` to say that it synthesizes a stack with the
+- [x] Change the line on `npm run test:e2e` in "Developing" of `README.md` to say that it synthesizes a stack with the
   two smaller exports and one with a `StaticSite` (R14)
-- [ ] Check that `README.md`, `test/` and `e2e/` hold no account number, hosted zone ID or distribution ID, and no site
+- [x] Check that `README.md`, `test/` and `e2e/` hold no account number, hosted zone ID or distribution ID, and no site
   domain in an example or a test other than `example.com` and the `example.org` it redirects from (R15)
-- [ ] Run `npm version 0.2.0 --no-git-tag-version`, check that it changes nothing but the version in `package.json` and
+- [x] Run `npm version 0.2.0 --no-git-tag-version`, check that it changes nothing but the version in `package.json` and
   the two places of `package-lock.json`, and change the tag in the install command of `README.md` to `v0.2.0` (R17)
 
 ## Verification
@@ -182,5 +182,5 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 - [x] `feature-0004 Test the static site construct`: the tasks of "Tests". Only `test/static-site.test.ts` and the
   end-to-end test fail here
 - [x] `feature-0004 Add the static site construct`: the tasks of "The construct"
-- [ ] `feature-0004 Document the static site construct and set the version 0.2.0`: the tasks of "Documentation and
+- [x] `feature-0004 Document the static site construct and set the version 0.2.0`: the tasks of "Documentation and
   version"
