@@ -39,7 +39,7 @@ npm install github:norareit/ritenoar-cdk#v0.1.1
 ```
 
 The package compiles itself when it is installed. A site keeps `aws-cdk-lib` and `constructs` as its own dependencies,
-which the package takes as peer dependencies (`aws-cdk-lib` `^2.150.0` and `constructs` `^10.0.0`) and does not
+which the package takes as peer dependencies (`aws-cdk-lib` `^2.156.0` and `constructs` `^10.0.0`) and does not
 install a copy of. Recent npm versions warn that the package's `prepare` script is not covered by `allowScripts`. The
 script still runs.
 

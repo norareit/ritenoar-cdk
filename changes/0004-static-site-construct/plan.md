@@ -121,30 +121,30 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 
 ### The construct
 
-- [ ] Write `src/static-site.ts` with `StaticSiteProps`, each prop with a doc comment, and `StaticSite`. The comment of
+- [x] Write `src/static-site.ts` with `StaticSiteProps`, each prop with a doc comment, and `StaticSite`. The comment of
   `certificate` says that it is in `us-east-1` and covers the domain, the other domain and the `www.` of each. A comment
   in the class says that the construct ids are a contract, since renaming one replaces a live resource. The constructor
   first checks `domainName`, and `redirectDomainName` when given, with `checkHostName`, and then makes (R1):
-    - [ ] `SiteBucket`, with `versioned`, `BlockPublicAccess.BLOCK_ALL` and `RemovalPolicy.RETAIN` (R2)
-    - [ ] `CleanUrls`, with `domainName` as its `canonicalHost` and `securityHeaders: true` (R3, R4, R5)
-    - [ ] `SecurityHeaders`, with `securityHeadersBehavior`, and, only when `immutablePaths` holds a pattern,
+    - [x] `SiteBucket`, with `versioned`, `BlockPublicAccess.BLOCK_ALL` and `RemovalPolicy.RETAIN` (R2)
+    - [x] `CleanUrls`, with `domainName` as its `canonicalHost` and `securityHeaders: true` (R3, R4, R5)
+    - [x] `SecurityHeaders`, with `securityHeadersBehavior`, and, only when `immutablePaths` holds a pattern,
       `FontCaching`, with `securityHeadersBehavior` and the `Cache-Control` header of requirement 8, overriding (R5, R8)
-    - [ ] `Distribution`, with the domain and its `www.`, the certificate, `defaultRootObject` `index.html`, the error
+    - [x] `Distribution`, with the domain and its `www.`, the certificate, `defaultRootObject` `index.html`, the error
       responses of the approach, and a default behavior of the shared origin, `REDIRECT_TO_HTTPS`, the function on
       `VIEWER_REQUEST` and the `SecurityHeaders` policy. Each pattern of `immutablePaths` gets the same behavior with
       the `FontCaching` policy (R3, R4, R5, R6, R8)
-    - [ ] `DeployWebsite`, a `BucketDeployment` of `Source.asset(filesDirectory)` to the bucket, with the distribution
+    - [x] `DeployWebsite`, a `BucketDeployment` of `Source.asset(filesDirectory)` to the bucket, with the distribution
       and `distributionPaths` `['/*']`. Pruning stays on, as is its default (R9)
-    - [ ] `AliasRecord` and `WwwAliasRecord`, A records to the distribution in the zone looked up as `HostedZone` by
+    - [x] `AliasRecord` and `WwwAliasRecord`, A records to the distribution in the zone looked up as `HostedZone` by
       `domainName` (R10)
-    - [ ] Only when `redirectDomainName` is given, `Redirect`, an `HttpsRedirect` to `domainName` with the
+    - [x] Only when `redirectDomainName` is given, `Redirect`, an `HttpsRedirect` to `domainName` with the
       `recordNames` of that domain and its `www.`, the certificate and the zone looked up as `RedirectHostedZone` (R7,
       R10)
-    - [ ] The outputs `DistributionId` and `DistributionDomain` (R11)
-- [ ] Export `StaticSite` and `StaticSiteProps` from `src/index.ts`, keeping the present exports (R1, R16)
-- [ ] Set the `aws-cdk-lib` peer dependency to `^2.156.0` in `package.json`, run `npm install`, and check that the diff
+    - [x] The outputs `DistributionId` and `DistributionDomain` (R11)
+- [x] Export `StaticSite` and `StaticSiteProps` from `src/index.ts`, keeping the present exports (R1, R16)
+- [x] Set the `aws-cdk-lib` peer dependency to `^2.156.0` in `package.json`, run `npm install`, and check that the diff
   of `package-lock.json` holds nothing but that range. Change the range in the "Installing" section of `README.md` (R1)
-- [ ] Run `npm test` and see every test pass, among them that of the equal templates (R12, R13)
+- [x] Run `npm test` and see every test pass, among them that of the equal templates (R12, R13)
 
 ### Documentation and version
 
@@ -181,6 +181,6 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 - [x] `feature-0004 Share the host name check`: the tasks of "Preparation". Every test passes
 - [x] `feature-0004 Test the static site construct`: the tasks of "Tests". Only `test/static-site.test.ts` and the
   end-to-end test fail here
-- [ ] `feature-0004 Add the static site construct`: the tasks of "The construct"
+- [x] `feature-0004 Add the static site construct`: the tasks of "The construct"
 - [ ] `feature-0004 Document the static site construct and set the version 0.2.0`: the tasks of "Documentation and
   version"
