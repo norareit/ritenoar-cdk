@@ -25,5 +25,10 @@ timestamp: 2027-01-01T22:05:24Z
   `approved`
 - 2027-01-01T22:13:23Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, began the work. The status is
   `in-progress`
+- 2027-01-01T22:13:54Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, saw the regression tests fail
+  without the fix: at `e1a2c85`, `npm test` reported 16 failed and 69 passed, all failures in
+  `test/clean-urls-function.test.ts`, the first seven new `.html` paths and the query string test in each of the two
+  runs of the `describe.each`. The tag `v0.1.0` is not in this clone; `8b2ee22` is the only earlier commit that touches
+  `edge/`
 
 ## Amendments

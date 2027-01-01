@@ -51,7 +51,9 @@ function handler(event) {
     if (endsWith(stripped, '/index')) {
       stripped = stripped.substring(0, stripped.length - 6);
     }
-    return redirect((stripped.length === 0 ? '/' : stripped) + queryString(request.querystring));
+    // Browsers read \ as /, and a location that starts with two of them as the name of another host.
+    var path = stripped.replace(/^[\/\\]*/, '/');
+    return redirect(path + queryString(request.querystring));
   }
 
   if (uri === '/') {

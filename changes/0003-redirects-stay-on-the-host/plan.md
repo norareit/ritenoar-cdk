@@ -60,7 +60,7 @@ sentence that the first release is `v0.1.0` stays.
 
 ### The fix
 
-- [ ] In the `.html` branch of `handler` in `edge/clean-urls.js`, normalize the start of `stripped` as the approach
+- [x] In the `.html` branch of `handler` in `edge/clean-urls.js`, normalize the start of `stripped` as the approach
   gives it, with its comment, in place of the check for an empty result, and pass the normalized path followed by the
   query string to `redirect`. Run `npm test` and see every test pass (R1, R2)
 
@@ -84,5 +84,5 @@ sentence that the first release is `v0.1.0` stays.
 
 - [x] `bugfix-0003 Test that redirects stay on the host`: the tasks of "Tests". Only the tests the last of them names
   fail here
-- [ ] `bugfix-0003 Keep redirects on the host`: the task of "The fix"
+- [x] `bugfix-0003 Keep redirects on the host`: the task of "The fix"
 - [ ] `bugfix-0003 Document the redirect and set the version 0.1.1`: the tasks of "Documentation and version"
