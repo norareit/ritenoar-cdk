@@ -78,5 +78,10 @@ timestamp: 2027-01-01T22:32:36Z
   103 tests, and `npm run test:e2e` and `npm run check-changes` passed
 - 2027-01-01T22:44:52Z [human] decided the proposed decline of `S2`: declined
 - 2027-01-01T22:44:52Z [human] decided the proposed decline of `P1`: declined
+- 2027-01-01T22:46:44Z [Claude Code, anthropic/claude-opus-5-6] as the reviewer, reviewed the unit at `aa044c7` for
+  merging, as a delta review from `adfcb86`. Returned `C3`. The findings are in
+  `.reviews/0004-static-site-construct/review-2027-01-01T224643Z-anthropic-claude-opus-5-6.md`. Nothing was deployed, so
+  did not verify how CloudFront answers, among it which response headers policy the 404 page gets for a missing file
+  that matches `immutablePaths`
 
 ## Amendments
