@@ -19,5 +19,8 @@ timestamp: 2027-01-01T22:05:24Z
 - 2027-01-01T22:26:48Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, accepted and corrected `F1`, `F2`,
   `F3`, `F4` and `F5` in the spec, after the human asked the specifier to process the findings and to bring back only
   those that need a decision. `F1` and `F3` follow what the existing site stacks do
+- 2027-01-01T22:28:45Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `3dadf64` as a delta from `f2d05f2`. No findings. The review is in
+  `.reviews/0004-static-site-construct/spec-review-2027-01-01T222831Z-openai-gpt-6.3-astra.md`.
 
 ## Amendments
