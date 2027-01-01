@@ -75,10 +75,10 @@ sentence that the first release is `v0.1.0` stays.
 
 ## Verification
 
-- [ ] `npm test` passes on the last commit
-- [ ] `npm run test:e2e` passes on the last commit
-- [ ] `npm run check-changes` passes on the last commit
-- [ ] `git diff origin/master -- edge` shows a change in the `.html` branch of `handler` alone
+- [x] `npm test` passes on the last commit
+- [x] `npm run test:e2e` passes on the last commit
+- [x] `npm run check-changes` passes on the last commit
+- [x] `git diff origin/master -- edge` shows a change in the `.html` branch of `handler` alone
 
 ## Commit Points
 

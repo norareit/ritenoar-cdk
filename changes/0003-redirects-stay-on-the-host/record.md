@@ -30,5 +30,9 @@ timestamp: 2027-01-01T22:05:24Z
   `test/clean-urls-function.test.ts`, the first seven new `.html` paths and the query string test in each of the two
   runs of the `describe.each`. The tag `v0.1.0` is not in this clone; `8b2ee22` is the only earlier commit that touches
   `edge/`
+- 2027-01-01T22:14:19Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, built the plan. At `b1eb2c9`,
+  `npm test` passed 85 of 85 tests, `npm run test:e2e` and `npm run check-changes` passed, and
+  `git diff origin/master -- edge` showed a change in the `.html` branch of `handler` alone. The status stays
+  `in-progress`
 
 ## Amendments
