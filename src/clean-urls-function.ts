@@ -2,6 +2,7 @@ import { Function as CloudFrontFunction, FunctionCode, FunctionRuntime } from 'a
 import { Construct } from 'constructs';
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { checkHostName } from './host-name';
 import { securityHeaderValues } from './security-headers';
 
 export interface CleanUrlsFunctionProps {
@@ -17,8 +18,6 @@ export interface CleanUrlsFunctionProps {
   readonly securityHeaders?: boolean;
 }
 
-const hostName = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
-
 // Holds from src/ under ts-jest and from dist/ when installed, since edge/ sits beside both.
 const sourcePath = join(__dirname, '..', 'edge', 'clean-urls.js');
 
@@ -29,10 +28,8 @@ const sourcePath = join(__dirname, '..', 'edge', 'clean-urls.js');
 export class CleanUrlsFunction extends CloudFrontFunction {
   constructor(scope: Construct, id: string, props: CleanUrlsFunctionProps = {}) {
     const { canonicalHost, securityHeaders = false } = props;
-    if (canonicalHost !== undefined && !hostName.test(canonicalHost)) {
-      throw new Error(
-        `CleanUrlsFunction: canonicalHost must be a host name such as example.com, got "${canonicalHost}"`,
-      );
+    if (canonicalHost !== undefined) {
+      checkHostName('CleanUrlsFunction: canonicalHost', canonicalHost);
     }
     super(scope, id, {
       code: FunctionCode.fromInline(declarations(canonicalHost, securityHeaders) + readFileSync(sourcePath, 'utf8')),

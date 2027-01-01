@@ -60,13 +60,13 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 
 ### Preparation, with no change of behavior
 
-- [ ] Move the `hostName` pattern and its check from `src/clean-urls-function.ts` to `src/host-name.ts` as
+- [x] Move the `hostName` pattern and its check from `src/clean-urls-function.ts` to `src/host-name.ts` as
   `checkHostName(input: string, value: string): void`, which throws
   `<input> must be a host name such as example.com, got "<value>"`. `CleanUrlsFunction` calls it with the input
   `CleanUrlsFunction: canonicalHost`, so its message stays as it is. It is not exported from `src/index.ts` (R1, R16)
-- [ ] In `test/deployed-handler.ts`, extract from `deployedHandler` the evaluation of the code as
+- [x] In `test/deployed-handler.ts`, extract from `deployedHandler` the evaluation of the code as
   `handlerFrom(functionCode: string): Handler`, and call it there (R13)
-- [ ] Run `npm test` and see every existing test pass with no test file but `test/deployed-handler.ts` changed (R16)
+- [x] Run `npm test` and see every existing test pass with no test file but `test/deployed-handler.ts` changed (R16)
 
 ### Tests
 
@@ -178,7 +178,7 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 
 ## Commit Points
 
-- [ ] `feature-0004 Share the host name check`: the tasks of "Preparation". Every test passes
+- [x] `feature-0004 Share the host name check`: the tasks of "Preparation". Every test passes
 - [ ] `feature-0004 Test the static site construct`: the tasks of "Tests". Only `test/static-site.test.ts` and the
   end-to-end test fail here
 - [ ] `feature-0004 Add the static site construct`: the tasks of "The construct"

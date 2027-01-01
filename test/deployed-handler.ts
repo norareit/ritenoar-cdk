@@ -33,7 +33,12 @@ export function deployedFunction(props?: CleanUrlsFunctionProps): DeployedFuncti
 
 /** The handler as it is deployed, evaluated from the function code of the template. */
 export function deployedHandler(props?: CleanUrlsFunctionProps): Handler {
+  return handlerFrom(deployedFunction(props).Properties.FunctionCode);
+}
+
+/** The handler that the code of a CloudFront Function declares. */
+export function handlerFrom(functionCode: string): Handler {
   const context: { handler?: Handler } = {};
-  runInNewContext(`${deployedFunction(props).Properties.FunctionCode}\nthis.handler = handler;`, context);
+  runInNewContext(`${functionCode}\nthis.handler = handler;`, context);
   return context.handler as Handler;
 }
