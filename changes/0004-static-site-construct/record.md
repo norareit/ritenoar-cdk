@@ -23,5 +23,8 @@ timestamp: 2027-01-01T22:05:24Z
   `3dadf64` as a delta from `f2d05f2`. No findings. The review is in
   `.reviews/0004-static-site-construct/spec-review-2027-01-01T222831Z-openai-gpt-6.3-astra.md`.
 - 2027-01-01T22:29:09Z [human] approved the spec. The status is `approved`
+- 2027-01-01T22:32:12Z [Claude Code, anthropic/claude-opus-5-6] as the planner, wrote the plan. It raises the lower
+  bound of the `aws-cdk-lib` peer range from 2.150.0 to 2.156.0, the first version with the bucket origin the construct
+  needs
 
 ## Amendments
