@@ -98,5 +98,13 @@ timestamp: 2027-01-01T22:32:36Z
   `.reviews/0004-static-site-construct/merged-2027-01-01T224751Z-anthropic-claude-sonnet-5-6.md`, of the source reviews
   `review-2027-01-01T224643Z-anthropic-claude-opus-5-6.md`, `review-2027-01-01T224652Z-openai-gpt-6.2-sol.md` and
   `review-2027-01-01T224650Z-openai-gpt-6.3-astra.md`. None was left out
+- 2027-01-01T22:49:06Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, accepted `S1` and `C1` of the
+  review at `aa044c7` by the definition of the orchestrator, and fixed them. The plan gains the tasks of "Review round
+  2"
+- 2027-01-01T22:49:06Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, regression run of `C1`: at
+  `cdda8cc`, without the fix, a temporary line in `test/static-site.test.ts` that reads `Propertiez` of a resource
+  `withoutMetadata` returns passed `npx tsc --noEmit`. With the fix `tsc` rejected it. The line was not committed
+- 2027-01-01T22:49:07Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, at `35a7f6b`, `npm test` passed
+  103 tests, and `npm run test:e2e` and `npm run check-changes` passed
 
 ## Amendments
