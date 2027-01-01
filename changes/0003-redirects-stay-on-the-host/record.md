@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: in-progress
+status: implemented
 timestamp: 2027-01-01T22:05:24Z
 ---
 
@@ -51,5 +51,6 @@ timestamp: 2027-01-01T22:05:24Z
   `.reviews/0003-redirects-stay-on-the-host/merged-2027-01-01T221623Z-anthropic-claude-sonnet-5-6.md`, of the source
   reviews `review-2027-01-01T221538Z-anthropic-claude-opus-5-6.md`, `review-2027-01-01T221540Z-openai-gpt-6.3-astra.md`
   and `review-2027-01-01T221600Z-openai-gpt-6.2-sol.md`. None was left out
+- 2027-01-01T22:18:21Z [human] set the unit to implemented, on the review at `ca9c923`. The status is `implemented`
 
 ## Amendments
