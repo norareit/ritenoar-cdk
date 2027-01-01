@@ -111,5 +111,9 @@ timestamp: 2027-01-01T22:32:36Z
   `.reviews/0004-static-site-construct/review-2027-01-01T225000Z-anthropic-claude-opus-5-6.md`. Nothing was deployed, so
   did not verify how CloudFront answers, among it which response headers policy the 404 page gets for a missing file
   that matches `immutablePaths`
+- 2027-01-01T22:50:08Z [OpenCode, openai/gpt-6.3-astra] as the reviewer, reviewed the unit at
+  `8e59d9eda814621d8d44c85dce7e9699103d630e` for merging as a delta review from `aa044c7`. No findings. The review is in
+  `.reviews/0004-static-site-construct/review-2027-01-01T224950Z-openai-gpt-6.3-astra.md`. Did not verify a live AWS
+  deployment or migration.
 
 ## Amendments
