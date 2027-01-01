@@ -28,5 +28,13 @@ timestamp: 2027-01-01T22:32:36Z
   needs
 - 2027-01-01T22:32:37Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, began the work. The status is
   `in-progress`
+- 2027-01-01T22:35:12Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, built the plan. At `c09566f`,
+  before the construct, `test/static-site.test.ts` failed on the missing export of `StaticSite` while the 85 other tests
+  passed, and the end-to-end test failed to compile its app
+- 2027-01-01T22:35:13Z [Claude Code, anthropic/claude-sonnet-5-6] as the implementer, at `4856df2`, after `npm ci` and
+  in a shell without AWS credentials, `npm test` passed 103 tests, and `npm run test:e2e` and `npm run check-changes`
+  passed. `git diff origin/master` showed no change to `edge`, `src/security-headers.ts` or
+  `test/clean-urls-function.test.ts`. Nothing was deployed, so the behavior of the site on CloudFront itself is not
+  verified
 
 ## Amendments

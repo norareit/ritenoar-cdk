@@ -170,11 +170,11 @@ one that `CloudFrontWebDistribution` is deprecated. Both go to stderr and fail n
 
 ## Verification
 
-- [ ] `npm ci` installs and builds with no error
-- [ ] `npm test` passes on the last commit, in a shell without AWS credentials
-- [ ] `npm run test:e2e` passes on the last commit
-- [ ] `npm run check-changes` passes on the last commit
-- [ ] `git diff origin/master -- edge src/security-headers.ts test/clean-urls-function.test.ts` shows no change
+- [x] `npm ci` installs and builds with no error
+- [x] `npm test` passes on the last commit, in a shell without AWS credentials
+- [x] `npm run test:e2e` passes on the last commit
+- [x] `npm run check-changes` passes on the last commit
+- [x] `git diff origin/master -- edge src/security-headers.ts test/clean-urls-function.test.ts` shows no change
 
 ## Commit Points
 
